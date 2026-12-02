@@ -11,7 +11,7 @@
 <body>
 
     <div class="card">
-        <h1>📱 Generador de Códigos QR</h1>
+        <h1>📱 Proyecto Generador de Códigos QR</h1>
 
         <!-- Área de entrada -->
         <div class="input-container">
@@ -29,6 +29,14 @@
             </select>
         </div>
 
+        <div class="colorQr">
+            <label for="colorDark">Color oscuro del QR:</label>
+            <input type="color" name="colorDark" id="colorDark">
+            <hr>
+            <label for="colorLight">Color claro del QR:</label>
+            <input type="color" name="colorLight" id="colorLight">
+        </div>
+
         <!-- Botón para generar -->
         <button class="btn btn-generate" id="generateBtn">Generar Código QR</button>
 
@@ -43,7 +51,7 @@
 
     <!-- Librería QRCode.js desde CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="script.js"></script>
+    <script src="app.js"></script>
 </body>
 
 </html>

@@ -5,6 +5,8 @@ const sizeSelect = document.getElementById('sizeSelect');
 const generateBtn = document.getElementById('generateBtn');
 const qrContainer = document.getElementById('qrContainer');
 const downloadBtn = document.getElementById('downloadBtn');
+const colorDarkEl = document.getElementById('colorDark');
+const colorLightEl = document.getElementById('colorLight');
 
 // --- Variable para almacenar el objeto QRCode ---
 // La mantenemos en el ámbito global para poder regenerarlo
@@ -13,9 +15,7 @@ let qrCode = null;
 // --- Eventos ---
 
 // Generar código QR al hacer clic en el botón
-generateBtn.addEventListener('click', () => {
-    generateQRCode();
-});
+generateBtn.addEventListener('click', generateQRCode);
 
 // También generar al presionar Enter en el textarea
 textInput.addEventListener('keypress', (e) => {
@@ -27,9 +27,7 @@ textInput.addEventListener('keypress', (e) => {
 });
 
 // Descargar código QR
-downloadBtn.addEventListener('click', () => {
-    downloadQRCode();
-});
+downloadBtn.addEventListener('click', downloadQRCode);
 
 // --- Funciones principales ---
 
@@ -52,14 +50,16 @@ function generateQRCode() {
     // Limpiamos el contenedor (removemos QR anterior si existe)
     qrContainer.innerHTML = '';
     
+    const colorDark = colorDarkEl.value;
+    const colorLight = colorLightEl.value
     // Creamos un nuevo código QR usando la librería QRCode.js
     // La librería crea automáticamente un <canvas> o <img> dentro del contenedor
     qrCode = new QRCode(qrContainer, {
         text: text,           // El texto a codificar
         width: size,          // Ancho del código QR
         height: size,         // Alto del código QR
-        colorDark: '#000000', // Color de los módulos (cuadrados negros)
-        colorLight: '#ffffff',// Color del fondo (blanco)
+        colorDark: colorDark, // Color de los módulos (cuadrados negros)
+        colorLight: colorLight,// Color del fondo (blanco)
         correctLevel: QRCode.CorrectLevel.H // Nivel de corrección de errores (H = alto)
     });
     
@@ -78,7 +78,7 @@ function downloadQRCode() {
     
     // Si no existe el canvas, mostramos un error
     if (!canvas) {
-        alert('Primero debes generar un código QR');
+        alert('Primero debes generar un código QR')
         return;
     }
     
